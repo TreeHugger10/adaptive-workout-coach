@@ -116,11 +116,13 @@ describe('generateWorkout fallback', () => {
   it('never surfaces an internal error message to the user', async () => {
     const workout = await generateWorkout(buildInput(), {
       providerOverride: new FailingProvider(
-        new Error('Bearer sk-ant-secret-key-leaked-in-stack'),
+        // Deliberately shaped like a leaked credential, without using a real
+        // provider key prefix that would trip repository secret scanning.
+        new Error('Bearer REDACTED-LOOKING-CREDENTIAL-IN-STACK'),
       ),
     });
 
-    expect(workout.warnings.join(' ')).not.toMatch(/sk-ant/);
+    expect(workout.warnings.join(' ')).not.toMatch(/CREDENTIAL/);
     expect(workout.warnings.join(' ')).not.toMatch(/Bearer/);
   });
 
