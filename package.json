@@ -5,7 +5,7 @@
   "description": "Adaptive strength-training coach: deterministic workout engine with an optional, provider-agnostic AI layer.",
   "license": "MIT",
   "engines": {
-    "node": ">=20.11"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "next dev",
