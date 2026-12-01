@@ -106,6 +106,16 @@ flowchart TD
     TICK --> N[Notifications]
 ```
 
+### Developer documentation
+
+| Document | Covers |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | Layers, dependency rules, request flows, auth, error handling |
+| [docs/workout-engine.md](docs/workout-engine.md) | Every stage of the pipeline, with the constants and why they are what they are |
+| [docs/ai-providers.md](docs/ai-providers.md) | The provider contract, structured output, the reconciliation gate, adding a provider |
+| [docs/scheduling.md](docs/scheduling.md) | Timezone/DST resolution, the idempotent tick, the 24-hour follow-up lifecycle |
+| [docs/database.md](docs/database.md) | Schema, the two drivers, constraints that carry meaning, migrations |
+
 **The load-bearing idea:** the AI never owns state and never decides what is safe or available.
 It receives a candidate list that has already been filtered to the user's equipment and
 restrictions, and its response passes through a reconciliation gate that drops hallucinated
