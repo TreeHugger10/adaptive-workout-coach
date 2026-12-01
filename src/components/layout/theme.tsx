@@ -18,8 +18,7 @@ import { THEME_STORAGE_KEY } from './theme-script';
 function applyTheme(preference: ThemePreference): void {
   const dark =
     preference === 'dark' ||
-    (preference === 'system' &&
-      window.matchMedia('(prefers-color-scheme: dark)').matches);
+    (preference === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
   document.documentElement.classList.toggle('dark', dark);
   document.documentElement.style.colorScheme = dark ? 'dark' : 'light';

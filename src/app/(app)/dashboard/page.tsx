@@ -53,9 +53,7 @@ export default async function DashboardPage() {
   const todayView = dashboard.todayWorkout
     ? toWorkoutView(dashboard.todayWorkout, libraryMap)
     : null;
-  const nextView = dashboard.nextWorkout
-    ? toWorkoutView(dashboard.nextWorkout, libraryMap)
-    : null;
+  const nextView = dashboard.nextWorkout ? toWorkoutView(dashboard.nextWorkout, libraryMap) : null;
 
   const localHour = Number(formatTime(now, user.timezone).slice(0, 2));
   const firstName = (user.name ?? '').trim().split(' ')[0];

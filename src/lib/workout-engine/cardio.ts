@@ -62,10 +62,7 @@ function wholeDaysAgo(occurredAt: Date, now: Date): number {
  * Only leg-dominant activities count; a swim or a rowing session leaves the
  * lower body untouched as far as this calculation is concerned.
  */
-export function computeCardioLoad(
-  activities: readonly RecentActivity[],
-  now: Date,
-): CardioLoad {
+export function computeCardioLoad(activities: readonly RecentActivity[], now: Date): CardioLoad {
   let score = 0;
   const contributors: string[] = [];
 
@@ -147,9 +144,7 @@ export function adjustSetsForCardio(
   load: CardioLoad,
 ): number {
   if (!load.reduceLowerBodySets) return sets;
-  const isLowerBody = primaryMuscles.some(
-    (muscle) => MUSCLE_GROUP_REGION[muscle] === 'lower_body',
-  );
+  const isLowerBody = primaryMuscles.some((muscle) => MUSCLE_GROUP_REGION[muscle] === 'lower_body');
   if (!isLowerBody) return sets;
   return Math.max(2, sets - 1);
 }

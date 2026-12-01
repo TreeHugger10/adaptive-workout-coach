@@ -169,9 +169,10 @@ describe('exercisePriority', () => {
     expect(exercisePriority(priorities, squat.primaryMuscles, squat.secondaryMuscles)).toBeLessThan(
       1.5,
     );
-    expect(
-      exercisePriority(priorities, curl.primaryMuscles, curl.secondaryMuscles),
-    ).toBeCloseTo(1, 5);
+    expect(exercisePriority(priorities, curl.primaryMuscles, curl.secondaryMuscles)).toBeCloseTo(
+      1,
+      5,
+    );
   });
 
   it('falls when the targeted muscles are already covered', () => {

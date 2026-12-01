@@ -218,10 +218,7 @@ export async function buildGenerationInput(
     excludedMuscleGroups: context.engineProfile.excludedMuscleGroups,
   });
 
-  const coverage = computeMuscleCoverage(
-    toCoverageContributions(history, libraryMap),
-    now,
-  );
+  const coverage = computeMuscleCoverage(toCoverageContributions(history, libraryMap), now);
 
   const runnerFocus =
     context.engineProfile.runs || context.engineProfile.workoutStyle === 'runner_support';

@@ -7,11 +7,7 @@ import {
   type LogOutcome,
   type PoolItem,
 } from '@/lib/workout-engine/logging';
-import {
-  PRIMARY_POINTS,
-  SECONDARY_POINTS,
-  volumeWeight,
-} from '@/lib/workout-engine/coverage';
+import { PRIMARY_POINTS, SECONDARY_POINTS, volumeWeight } from '@/lib/workout-engine/coverage';
 import { roundTo } from '@/lib/utils';
 import type { Exercise, MuscleGroup } from '@/types/domain';
 import type { MuscleCoverageRecord, WorkoutDetail } from '../ports/models';

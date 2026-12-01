@@ -163,7 +163,7 @@ describe('exercise completion', () => {
     expect(updated.exercises.find((e) => e.orderNumber === 2)?.completedAt).toBeNull();
   });
 
-  it('refuses to touch another user\'s workout', async () => {
+  it("refuses to touch another user's workout", async () => {
     const { repositories, user } = await onboardedUser();
     const other = await repositories.users.create({ email: 'intruder@example.com' });
 

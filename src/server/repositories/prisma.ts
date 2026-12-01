@@ -431,9 +431,7 @@ class PrismaExerciseRepository implements ExerciseRepository {
   }
 
   async findBySlug(slug: string): Promise<Exercise | null> {
-    const row = await guard('findExercise', () =>
-      this.db.exercise.findUnique({ where: { slug } }),
-    );
+    const row = await guard('findExercise', () => this.db.exercise.findUnique({ where: { slug } }));
     return row ? toExercise(row) : null;
   }
 

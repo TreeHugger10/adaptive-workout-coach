@@ -47,13 +47,15 @@ const INTERLEAVE_BUCKETS: readonly (readonly ExerciseCategory[])[] = [
   ['arm_isolation', 'shoulder_isolation'],
 ];
 
-const PATTERN_GROUPS: readonly { readonly label: string; readonly categories: readonly ExerciseCategory[] }[] =
-  [
-    { label: 'squat or lunge', categories: ['squat', 'lunge'] },
-    { label: 'hinge', categories: ['hinge'] },
-    { label: 'upper-body push', categories: ['horizontal_push', 'vertical_push'] },
-    { label: 'upper-body pull', categories: ['horizontal_pull', 'vertical_pull'] },
-  ];
+const PATTERN_GROUPS: readonly {
+  readonly label: string;
+  readonly categories: readonly ExerciseCategory[];
+}[] = [
+  { label: 'squat or lunge', categories: ['squat', 'lunge'] },
+  { label: 'hinge', categories: ['hinge'] },
+  { label: 'upper-body push', categories: ['horizontal_push', 'vertical_push'] },
+  { label: 'upper-body pull', categories: ['horizontal_pull', 'vertical_pull'] },
+];
 
 /** Styles for which the engine guarantees whole-body pattern coverage. */
 const BALANCED_STYLES: readonly WorkoutStyle[] = [
@@ -219,11 +221,7 @@ export function selectWorkoutPool(input: WorkoutGenerationInput): SelectionResul
     const baseSets = isAccessory
       ? Math.min(shape.workingSets, exercise.defaultSets)
       : shape.workingSets;
-    const sets = adjustSetsForCardio(
-      Math.max(2, baseSets),
-      exercise.primaryMuscles,
-      cardioLoad,
-    );
+    const sets = adjustSetsForCardio(Math.max(2, baseSets), exercise.primaryMuscles, cardioLoad);
 
     chosen.push({
       exercise,

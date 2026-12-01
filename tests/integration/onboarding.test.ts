@@ -77,9 +77,7 @@ describe('completeOnboarding', () => {
     );
 
     const restrictions = await repositories.users.listRestrictions(user.id);
-    const byKind = Object.fromEntries(
-      restrictions.map((row) => [row.kind, row]),
-    );
+    const byKind = Object.fromEntries(restrictions.map((row) => [row.kind, row]));
 
     expect(byKind.dislike?.exerciseId).toBe('hammer-curl');
     expect(byKind.cannot_do?.exerciseId).toBe('pull-up');
@@ -186,11 +184,7 @@ describe('settings round-trip', () => {
     const repositories = await freshApp();
     const user = await repositories.users.create({ email: 'keep-schedule@example.com' });
 
-    await completeOnboarding(
-      repositories,
-      user.id,
-      onboardingInput({ workoutDays: [1, 3, 5] }),
-    );
+    await completeOnboarding(repositories, user.id, onboardingInput({ workoutDays: [1, 3, 5] }));
 
     const before = await repositories.schedules.list(user.id);
 

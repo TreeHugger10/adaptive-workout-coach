@@ -154,10 +154,7 @@ export function ScheduleManager({
         className="grid gap-3 rounded-lg border border-border p-4 sm:grid-cols-[1fr_auto_auto] sm:items-end"
         onSubmit={(event) => {
           event.preventDefault();
-          void add.run(
-            { weekday: Number(weekday) as Weekday, localTime, enabled: true },
-            refresh,
-          );
+          void add.run({ weekday: Number(weekday) as Weekday, localTime, enabled: true }, refresh);
         }}
       >
         <Field label="Day" error={add.fieldErrors.weekday}>

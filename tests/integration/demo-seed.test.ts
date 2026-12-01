@@ -30,10 +30,7 @@ describe('seedDemoData', () => {
     expect(profile?.sessionMinutes).toBe(45);
 
     const equipment = await repositories.users.listEquipment(result.user.id);
-    expect(equipment.map((row) => row.equipmentType).sort()).toEqual([
-      'bodyweight',
-      'dumbbells',
-    ]);
+    expect(equipment.map((row) => row.equipmentType).sort()).toEqual(['bodyweight', 'dumbbells']);
 
     const schedules = await repositories.schedules.list(result.user.id);
     expect(schedules).toHaveLength(3);

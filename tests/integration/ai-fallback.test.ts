@@ -72,9 +72,7 @@ const logInput: WorkoutLogInput = {
 describe('generateWorkout fallback', () => {
   it('produces a full workout when the provider is unreachable', async () => {
     const workout = await generateWorkout(buildInput(), {
-      providerOverride: new FailingProvider(
-        new AppError('AI_UNAVAILABLE', 'connect ECONNREFUSED'),
-      ),
+      providerOverride: new FailingProvider(new AppError('AI_UNAVAILABLE', 'connect ECONNREFUSED')),
     });
 
     expect(workout.source).toBe('deterministic');
@@ -134,9 +132,7 @@ describe('generateWorkout fallback', () => {
     for (const exercise of workout.exercises) {
       expect(exercise.equipment).toEqual(['bodyweight']);
     }
-    const coreCount = workout.exercises.filter(
-      (exercise) => exercise.coreCategory !== null,
-    ).length;
+    const coreCount = workout.exercises.filter((exercise) => exercise.coreCategory !== null).length;
     expect(coreCount).toBeGreaterThanOrEqual(2);
   });
 });

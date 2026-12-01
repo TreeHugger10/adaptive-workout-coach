@@ -17,8 +17,7 @@ export function GenerateWorkoutButton({ hasTodayWorkout }: { hasTodayWorkout: bo
   const router = useRouter();
   const { run, pending, error } = useAction(generateWorkoutAction);
 
-  const build = () =>
-    void run({ regenerate: hasTodayWorkout }, () => router.refresh());
+  const build = () => void run({ regenerate: hasTodayWorkout }, () => router.refresh());
 
   return (
     <div className="space-y-1.5">
@@ -28,11 +27,7 @@ export function GenerateWorkoutButton({ hasTodayWorkout }: { hasTodayWorkout: bo
         ) : (
           <Plus className="size-4" aria-hidden="true" />
         )}
-        {pending
-          ? 'Building...'
-          : hasTodayWorkout
-            ? 'Rebuild today'
-            : 'Build a workout now'}
+        {pending ? 'Building...' : hasTodayWorkout ? 'Rebuild today' : 'Build a workout now'}
       </Button>
       {error ? <p className="max-w-xs text-xs text-danger">{error}</p> : null}
     </div>

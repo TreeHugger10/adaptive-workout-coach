@@ -135,9 +135,10 @@ export interface ScheduleRepository {
 }
 
 export interface ActivityRepository {
-  list(userId: string, options?: { readonly since?: Date; readonly limit?: number }): Promise<
-    ActivityRecord[]
-  >;
+  list(
+    userId: string,
+    options?: { readonly since?: Date; readonly limit?: number },
+  ): Promise<ActivityRecord[]>;
   create(input: Omit<ActivityRecord, 'id'>): Promise<ActivityRecord>;
   remove(id: string): Promise<void>;
 }

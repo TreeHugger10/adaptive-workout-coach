@@ -5,10 +5,10 @@
 Application services depend on `src/server/ports/repository.ts` and nothing else. Two drivers
 implement it:
 
-| Driver | `DATA_DRIVER` | Used for |
-|---|---|---|
-| Prisma / PostgreSQL | `postgres` | Real deployments |
-| In-process | `memory` (default) | Zero-setup demo, development, integration tests |
+| Driver              | `DATA_DRIVER`      | Used for                                        |
+| ------------------- | ------------------ | ----------------------------------------------- |
+| Prisma / PostgreSQL | `postgres`         | Real deployments                                |
+| In-process          | `memory` (default) | Zero-setup demo, development, integration tests |
 
 The memory driver is not a stub. It enforces the same uniqueness constraints as the schema —
 duplicate schedule slots, duplicate workouts for a slot, one notification per `(session, type)` —
@@ -44,20 +44,20 @@ row is mapped onto a plain domain record on the way out.
 
 ## Models
 
-| Model | Notes |
-|---|---|
-| `User` | Email, scrypt hash (null for the demo account), IANA timezone, theme, AI provider, `onboardedAt` |
-| `UserProfile` | Session length, style, goals, weekly frequency, `runs`, `cardioPattern` (validated JSON) |
-| `UserEquipment` | One row per item, unique per user |
-| `ExerciseRestriction` | `kind`: dislike · cannot_do · substitute · limitation · avoid_equipment |
-| `WorkoutSchedule` | Weekday + `"HH:MM"` local time + enabled; unique per `(user, weekday, time)` |
-| `Exercise` | The library. `id` **is** the slug, so workouts reference a readable, stable key |
-| `WorkoutSession` | Title, reasoning, focus groups, target range, `source`, optional `scheduleId` |
-| `WorkoutExercise` | `orderNumber` is the number the user logs against; unique per session |
-| `WorkoutLog` | Outcome, notes, perceived difficulty, duration, coach summary and its source |
-| `MuscleCoverage` | Points this session contributed, **before** recency decay |
-| `ActivityLog` | Manual cardio; feeds the engine's lower-body damping |
-| `Notification` | Type, channel, `scheduledFor`, `sentAt`, `readAt`, `cancelledAt` |
+| Model                 | Notes                                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| `User`                | Email, scrypt hash (null for the demo account), IANA timezone, theme, AI provider, `onboardedAt` |
+| `UserProfile`         | Session length, style, goals, weekly frequency, `runs`, `cardioPattern` (validated JSON)         |
+| `UserEquipment`       | One row per item, unique per user                                                                |
+| `ExerciseRestriction` | `kind`: dislike · cannot_do · substitute · limitation · avoid_equipment                          |
+| `WorkoutSchedule`     | Weekday + `"HH:MM"` local time + enabled; unique per `(user, weekday, time)`                     |
+| `Exercise`            | The library. `id` **is** the slug, so workouts reference a readable, stable key                  |
+| `WorkoutSession`      | Title, reasoning, focus groups, target range, `source`, optional `scheduleId`                    |
+| `WorkoutExercise`     | `orderNumber` is the number the user logs against; unique per session                            |
+| `WorkoutLog`          | Outcome, notes, perceived difficulty, duration, coach summary and its source                     |
+| `MuscleCoverage`      | Points this session contributed, **before** recency decay                                        |
+| `ActivityLog`         | Manual cardio; feeds the engine's lower-body damping                                             |
+| `Notification`        | Type, channel, `scheduledFor`, `sentAt`, `readAt`, `cancelledAt`                                 |
 
 ### Constraints that carry meaning
 
@@ -83,7 +83,7 @@ Exercise numbers are the user-facing identity of a pool item, so they must be un
 
 ### Why coverage is stored per session
 
-`MuscleCoverage` holds the points a session contributed *before* decay. Current coverage is
+`MuscleCoverage` holds the points a session contributed _before_ decay. Current coverage is
 always recomputed from completed exercises (`loadMuscleCoverage`), so changing the decay bands
 re-scores history correctly instead of leaving stale aggregates.
 

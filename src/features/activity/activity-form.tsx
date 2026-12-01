@@ -86,9 +86,7 @@ export function ActivityForm({ defaultDate }: { defaultDate: string }) {
             <Select
               {...props}
               value={intensity}
-              onChange={(event) =>
-                setIntensity(event.currentTarget.value as ActivityIntensity)
-              }
+              onChange={(event) => setIntensity(event.currentTarget.value as ActivityIntensity)}
             >
               {ACTIVITY_INTENSITIES.map((value) => (
                 <option key={value} value={value}>
@@ -138,11 +136,7 @@ export function ActivityForm({ defaultDate }: { defaultDate: string }) {
           )}
         </Field>
 
-        <Field
-          label="Distance"
-          hint="Optional"
-          error={fieldErrors.distanceValue}
-        >
+        <Field label="Distance" hint="Optional" error={fieldErrors.distanceValue}>
           {(props) => (
             <div className="flex gap-2">
               <Input

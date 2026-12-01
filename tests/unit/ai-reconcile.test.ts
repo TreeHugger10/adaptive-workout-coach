@@ -122,9 +122,7 @@ describe('reconcileAiWorkout', () => {
       ],
     });
 
-    expect(() => reconcileAiWorkout(payload, input, selection, 'anthropic')).toThrow(
-      /usable/,
-    );
+    expect(() => reconcileAiWorkout(payload, input, selection, 'anthropic')).toThrow(/usable/);
   });
 
   it('never accepts an exercise the user lacks equipment for', () => {
@@ -205,9 +203,7 @@ describe('reconcileAiWorkout', () => {
     });
 
     const workout = reconcileAiWorkout(payload, input, selection, 'anthropic');
-    const coreCount = workout.exercises.filter((exercise) =>
-      isCore(exercise.exerciseId),
-    ).length;
+    const coreCount = workout.exercises.filter((exercise) => isCore(exercise.exerciseId)).length;
 
     expect(coreCount).toBeGreaterThanOrEqual(2);
     expect(workout.exercises).toHaveLength(input.shape.poolSize);
@@ -270,9 +266,7 @@ describe('aiWorkoutSchema', () => {
       title: 'Test session',
       reasoningSummary: 'A long enough summary to satisfy the schema.',
       focusMuscleGroups: [],
-      exercises: [
-        { number: 1, exerciseId: 'DROP TABLE exercises;--', sets: 3, reps: '8-12' },
-      ],
+      exercises: [{ number: 1, exerciseId: 'DROP TABLE exercises;--', sets: 3, reps: '8-12' }],
     });
     expect(result.success).toBe(false);
   });

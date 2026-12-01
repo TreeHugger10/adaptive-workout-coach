@@ -18,7 +18,7 @@ The subtle parts, all unit-tested:
   first instant that actually exists, which is what a user expects from a recurring reminder.
 - `addZonedDays` shifts wall-clock days, so "a week later at 16:30" is still 16:30 local even
   across a transition — a naive `+7 x 86400000` lands at 15:30.
-- `zonedDayDifference` counts whole *local* days, so a 23:30 session is "today" and not
+- `zonedDayDifference` counts whole _local_ days, so a 23:30 session is "today" and not
   "yesterday" because of a UTC rollover.
 
 ## The tick
@@ -63,7 +63,7 @@ numbers — one write path, so answering a follow-up and logging normally produc
 ### Why it is cancelled twice
 
 Logging cancels the pending check-in immediately (`cancelFollowUp`). `deliverDueNotifications`
-*also* re-checks each follow-up against the workout's current state right before sending.
+_also_ re-checks each follow-up against the workout's current state right before sending.
 
 That closes the race where a tick picks up a due check-in at the same moment the user is logging.
 Without the second check, someone could log a workout and still be asked about it seconds later.
@@ -109,11 +109,11 @@ endpoint.
 A notification is a **row** created when the workout is created and delivered later. Delivery
 goes through `NotificationDispatcher` in `src/lib/notifications/channels.ts`:
 
-| Channel | Status |
-|---|---|
-| `IN_APP` | Shipped. The row *is* the delivery; marking it sent makes it visible. |
-| `EMAIL` | Console transport — writes to the server log, so local development needs no paid service. |
-| `PUSH` / `SMS` | Interface present, not configured. |
+| Channel        | Status                                                                                    |
+| -------------- | ----------------------------------------------------------------------------------------- |
+| `IN_APP`       | Shipped. The row _is_ the delivery; marking it sent makes it visible.                     |
+| `EMAIL`        | Console transport — writes to the server log, so local development needs no paid service. |
+| `PUSH` / `SMS` | Interface present, not configured.                                                        |
 
 `deliver()` never throws. A failed reminder must not fail the tick or roll back a workout that
 was generated successfully.

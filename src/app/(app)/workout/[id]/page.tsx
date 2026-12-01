@@ -12,11 +12,7 @@ import { formatDateTime, formatDuration } from '@/lib/time/format';
 import { requireUser } from '@/server/auth/session';
 import { repositories } from '@/server/repositories';
 import { getWorkoutForUser } from '@/server/services/workouts';
-import {
-  AI_PROVIDER_LABELS,
-  MUSCLE_GROUP_LABELS,
-  type AiProviderId,
-} from '@/types/domain';
+import { AI_PROVIDER_LABELS, MUSCLE_GROUP_LABELS, type AiProviderId } from '@/types/domain';
 
 export const metadata: Metadata = { title: 'Workout' };
 
@@ -89,8 +85,8 @@ export default async function WorkoutPage({ params }: { params: Promise<{ id: st
 
       {workout.status === 'PLANNED' && new Date(workout.scheduledFor) < new Date() ? (
         <Alert tone="warning" title="Not logged yet">
-          This session has not been recorded. Tick what you managed and choose an outcome -
-          partial sessions and skipped days are both useful information.
+          This session has not been recorded. Tick what you managed and choose an outcome - partial
+          sessions and skipped days are both useful information.
         </Alert>
       ) : null}
 
@@ -111,9 +107,7 @@ export default async function WorkoutPage({ params }: { params: Promise<{ id: st
           <CardBody className="space-y-3 text-sm">
             <dl className="grid gap-3 sm:grid-cols-2">
               <div>
-                <dt className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Recorded
-                </dt>
+                <dt className="text-xs uppercase tracking-wide text-muted-foreground">Recorded</dt>
                 <dd>{formatDateTime(new Date(workout.log.completedAt), user.timezone)}</dd>
               </div>
               <div>
@@ -169,9 +163,7 @@ export default async function WorkoutPage({ params }: { params: Promise<{ id: st
                   Muscle groups trained
                 </p>
                 <p>
-                  {workout.musclesTrained
-                    .map((group) => MUSCLE_GROUP_LABELS[group])
-                    .join(', ')}
+                  {workout.musclesTrained.map((group) => MUSCLE_GROUP_LABELS[group]).join(', ')}
                 </p>
               </div>
             ) : null}

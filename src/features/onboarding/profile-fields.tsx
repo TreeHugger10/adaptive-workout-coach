@@ -2,7 +2,15 @@
 
 import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Field, Fieldset, Input, OptionCard, OptionGrid, Select, Textarea } from '@/components/ui/form';
+import {
+  Field,
+  Fieldset,
+  Input,
+  OptionCard,
+  OptionGrid,
+  Select,
+  Textarea,
+} from '@/components/ui/form';
 import type { CardioPatternInput } from '@/lib/validation/domain';
 import {
   ACTIVITY_TYPES,
@@ -164,10 +172,7 @@ export function SessionFieldset({
 }) {
   return (
     <div className="space-y-5">
-      <Field
-        label="How often do you want strength workouts?"
-        error={errors.weeklyFrequency}
-      >
+      <Field label="How often do you want strength workouts?" error={errors.weeklyFrequency}>
         {(props) => (
           <Select
             {...props}

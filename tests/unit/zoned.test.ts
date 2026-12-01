@@ -182,9 +182,9 @@ describe('occurrencesBetween', () => {
   it('returns nothing when the range is empty or inverted', () => {
     const from = new Date('2026-03-16T00:00:00.000Z');
     expect(occurrencesBetween(from, from, NY, 1, '16:30')).toEqual([]);
-    expect(
-      occurrencesBetween(from, new Date('2026-03-01T00:00:00.000Z'), NY, 1, '16:30'),
-    ).toEqual([]);
+    expect(occurrencesBetween(from, new Date('2026-03-01T00:00:00.000Z'), NY, 1, '16:30')).toEqual(
+      [],
+    );
   });
 
   it('is bounded by maxResults', () => {

@@ -263,18 +263,14 @@ describe('recent cardio influence', () => {
   });
 
   it('mentions the cardio in the explanation', () => {
-    const workout = generateWorkoutDeterministically(
-      buildInput({ recentActivities: [hardRun] }),
-    );
+    const workout = generateWorkoutDeterministically(buildInput({ recentActivities: [hardRun] }));
     expect(workout.reasoningSummary).toMatch(/cardio/i);
   });
 });
 
 describe('session length', () => {
   it('offers a smaller pool with fewer sets for a short session', () => {
-    const short = generateWorkoutDeterministically(
-      buildInput({ profile: { sessionMinutes: 15 } }),
-    );
+    const short = generateWorkoutDeterministically(buildInput({ profile: { sessionMinutes: 15 } }));
 
     expect(short.exercises).toHaveLength(6);
     expect(short.targetCompleted).toEqual({ min: 4, max: 5 });

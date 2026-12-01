@@ -103,7 +103,7 @@ describe('computeMuscleCoverage', () => {
         [contribution('push-up', 0, 3), contribution('dumbbell-floor-press', 2, 6)],
         NOW,
       ),
-      );
+    );
 
     // 2 points at weight 1, plus 2 points at volume weight 1.5.
     expect(scores.chest.score).toBeCloseTo(2 + 3, 5);

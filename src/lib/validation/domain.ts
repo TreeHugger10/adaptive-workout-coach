@@ -121,11 +121,7 @@ export function coerceEnumArray<T extends string>(
 }
 
 /** Lenient read path for a single value, with a fallback. */
-export function coerceEnum<T extends string>(
-  schema: z.ZodType<T>,
-  value: unknown,
-  fallback: T,
-): T {
+export function coerceEnum<T extends string>(schema: z.ZodType<T>, value: unknown, fallback: T): T {
   const parsed = schema.safeParse(value);
   return parsed.success ? parsed.data : fallback;
 }

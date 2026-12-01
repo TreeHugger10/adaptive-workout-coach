@@ -54,8 +54,18 @@ interface HistoryStep {
  * partial, one skipped and one "did something else".
  */
 const HISTORY_PLAN: readonly HistoryStep[] = [
-  { outcome: 'completed', numbers: [1, 2, 3, 4, 6, 8], perceivedDifficulty: 6, durationMinutes: 42 },
-  { outcome: 'completed', numbers: [1, 3, 4, 5, 8, 10], perceivedDifficulty: 7, durationMinutes: 45 },
+  {
+    outcome: 'completed',
+    numbers: [1, 2, 3, 4, 6, 8],
+    perceivedDifficulty: 6,
+    durationMinutes: 42,
+  },
+  {
+    outcome: 'completed',
+    numbers: [1, 3, 4, 5, 8, 10],
+    perceivedDifficulty: 7,
+    durationMinutes: 45,
+  },
   {
     outcome: 'partial',
     numbers: [1, 4, 5],
@@ -63,9 +73,19 @@ const HISTORY_PLAN: readonly HistoryStep[] = [
     durationMinutes: 20,
     notes: 'Short on time, got the main lifts in.',
   },
-  { outcome: 'completed', numbers: [2, 3, 5, 6, 7, 9, 10], perceivedDifficulty: 7, durationMinutes: 52 },
+  {
+    outcome: 'completed',
+    numbers: [2, 3, 5, 6, 7, 9, 10],
+    perceivedDifficulty: 7,
+    durationMinutes: 52,
+  },
   { outcome: 'skipped', numbers: [], notes: 'Long run the day before, legs were done.' },
-  { outcome: 'completed', numbers: [1, 2, 4, 5, 7, 8], perceivedDifficulty: 6, durationMinutes: 44 },
+  {
+    outcome: 'completed',
+    numbers: [1, 2, 4, 5, 7, 8],
+    perceivedDifficulty: 6,
+    durationMinutes: 44,
+  },
   {
     outcome: 'different',
     numbers: [3, 6],
@@ -73,7 +93,12 @@ const HISTORY_PLAN: readonly HistoryStep[] = [
     durationMinutes: 30,
     notes: 'Did a hotel-room session instead, kept the core work.',
   },
-  { outcome: 'completed', numbers: [1, 3, 5, 6, 9, 10], perceivedDifficulty: 6, durationMinutes: 46 },
+  {
+    outcome: 'completed',
+    numbers: [1, 3, 5, 6, 9, 10],
+    perceivedDifficulty: 6,
+    durationMinutes: 46,
+  },
 ];
 
 /**
@@ -95,9 +120,30 @@ const ACTIVITY_PLAN: readonly {
   readonly intensity: ActivityIntensity;
   readonly notes?: string;
 }[] = [
-  { daysAgo: 20, type: 'run', localTime: '07:15', durationMinutes: 38, distance: 3.6, intensity: 'easy' },
-  { daysAgo: 18, type: 'run', localTime: '07:00', durationMinutes: 50, distance: 5.1, intensity: 'moderate' },
-  { daysAgo: 16, type: 'walk', localTime: '12:30', durationMinutes: 45, distance: 2.4, intensity: 'easy' },
+  {
+    daysAgo: 20,
+    type: 'run',
+    localTime: '07:15',
+    durationMinutes: 38,
+    distance: 3.6,
+    intensity: 'easy',
+  },
+  {
+    daysAgo: 18,
+    type: 'run',
+    localTime: '07:00',
+    durationMinutes: 50,
+    distance: 5.1,
+    intensity: 'moderate',
+  },
+  {
+    daysAgo: 16,
+    type: 'walk',
+    localTime: '12:30',
+    durationMinutes: 45,
+    distance: 2.4,
+    intensity: 'easy',
+  },
   {
     daysAgo: 13,
     type: 'run',
@@ -107,7 +153,14 @@ const ACTIVITY_PLAN: readonly {
     intensity: 'hard',
     notes: 'Longest run so far in the 10K block.',
   },
-  { daysAgo: 11, type: 'run', localTime: '07:10', durationMinutes: 35, distance: 3.3, intensity: 'easy' },
+  {
+    daysAgo: 11,
+    type: 'run',
+    localTime: '07:10',
+    durationMinutes: 35,
+    distance: 3.3,
+    intensity: 'easy',
+  },
   {
     daysAgo: 9,
     type: 'run',
@@ -117,10 +170,38 @@ const ACTIVITY_PLAN: readonly {
     intensity: 'hard',
     notes: 'Intervals: 6 x 800m.',
   },
-  { daysAgo: 6, type: 'run', localTime: '07:05', durationMinutes: 40, distance: 3.9, intensity: 'easy' },
-  { daysAgo: 4, type: 'skating', localTime: '18:00', durationMinutes: 50, distance: null, intensity: 'moderate' },
-  { daysAgo: 2, type: 'run', localTime: '07:20', durationMinutes: 55, distance: 5.6, intensity: 'moderate' },
-  { daysAgo: 1, type: 'walk', localTime: '17:45', durationMinutes: 30, distance: 1.6, intensity: 'easy' },
+  {
+    daysAgo: 6,
+    type: 'run',
+    localTime: '07:05',
+    durationMinutes: 40,
+    distance: 3.9,
+    intensity: 'easy',
+  },
+  {
+    daysAgo: 4,
+    type: 'skating',
+    localTime: '18:00',
+    durationMinutes: 50,
+    distance: null,
+    intensity: 'moderate',
+  },
+  {
+    daysAgo: 2,
+    type: 'run',
+    localTime: '07:20',
+    durationMinutes: 55,
+    distance: 5.6,
+    intensity: 'moderate',
+  },
+  {
+    daysAgo: 1,
+    type: 'walk',
+    localTime: '17:45',
+    durationMinutes: 30,
+    distance: 1.6,
+    intensity: 'easy',
+  },
 ];
 
 export interface SeedResult {

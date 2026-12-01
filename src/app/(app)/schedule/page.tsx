@@ -65,8 +65,8 @@ export default async function SchedulePage() {
             workout is already waiting when you open the app.
           </p>
           <p>
-            Creating a workout also queues two notifications: a reminder at the scheduled time,
-            and a check-in {FOLLOW_UP_DELAY_HOURS} hours later. Logging the workout cancels the
+            Creating a workout also queues two notifications: a reminder at the scheduled time, and
+            a check-in {FOLLOW_UP_DELAY_HOURS} hours later. Logging the workout cancels the
             check-in, so you are only asked about sessions you have not recorded.
           </p>
           <p>

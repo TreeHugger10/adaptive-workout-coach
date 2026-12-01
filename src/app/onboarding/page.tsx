@@ -31,8 +31,8 @@ export default async function OnboardingPage() {
       <header className="mb-6 space-y-2">
         <h1 className="text-2xl font-semibold tracking-tight">Set up your training</h1>
         <p className="text-sm text-muted-foreground">
-          Five short steps. This is what the workout engine uses to build your sessions, and you
-          can change any of it later.
+          Five short steps. This is what the workout engine uses to build your sessions, and you can
+          change any of it later.
         </p>
       </header>
 

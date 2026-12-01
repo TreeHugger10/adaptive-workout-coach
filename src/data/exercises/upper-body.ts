@@ -171,8 +171,7 @@ export const UPPER_BODY_EXERCISES: readonly ExerciseSeed[] = [
     equipment: ['machines'],
     primaryMuscles: ['shoulders'],
     secondaryMuscles: ['triceps'],
-    instructions:
-      'Set the seat so the handles sit at shoulder height and press smoothly overhead.',
+    instructions: 'Set the seat so the handles sit at shoulder height and press smoothly overhead.',
     defaultReps: '10-12',
   },
   {
@@ -388,8 +387,7 @@ export const UPPER_BODY_EXERCISES: readonly ExerciseSeed[] = [
     family: 'curl',
     equipment: ['dumbbells'],
     primaryMuscles: ['biceps'],
-    instructions:
-      'Curl with your palms facing up and avoid swinging your torso to start the rep.',
+    instructions: 'Curl with your palms facing up and avoid swinging your torso to start the rep.',
     defaultReps: '10-12',
   },
   {

@@ -135,11 +135,7 @@ export function AuthForms({ demoEnabled }: { demoEnabled: boolean }) {
         {active.error ? <Alert tone="danger">{active.error}</Alert> : null}
 
         <Button type="submit" full size="lg" disabled={active.pending}>
-          {active.pending
-            ? 'Working...'
-            : mode === 'sign-in'
-              ? 'Sign in'
-              : 'Create account'}
+          {active.pending ? 'Working...' : mode === 'sign-in' ? 'Sign in' : 'Create account'}
         </Button>
       </form>
 
@@ -162,8 +158,8 @@ export function AuthForms({ demoEnabled }: { demoEnabled: boolean }) {
               {demo.pending ? 'Loading demo...' : 'Explore the demo account'}
             </Button>
             <p className="text-center text-xs text-muted-foreground">
-              Three weeks of seeded training history, a pending check-in and an upcoming
-              workout. No sign-up required.
+              Three weeks of seeded training history, a pending check-in and an upcoming workout. No
+              sign-up required.
             </p>
             {demo.error ? <Alert tone="warning">{demo.error}</Alert> : null}
           </div>

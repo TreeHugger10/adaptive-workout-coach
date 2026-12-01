@@ -82,9 +82,7 @@ export function NotificationList({ items }: { items: readonly NotificationItem[]
                 <p className="flex flex-wrap items-center gap-2 font-medium">
                   {item.title}
                   <TypeBadge type={item.type} />
-                  {item.read ? null : (
-                    <span className="sr-only">(unread)</span>
-                  )}
+                  {item.read ? null : <span className="sr-only">(unread)</span>}
                 </p>
                 <p className="text-sm text-muted-foreground">{item.message}</p>
                 <p className="text-xs text-muted-foreground">{item.whenLabel}</p>

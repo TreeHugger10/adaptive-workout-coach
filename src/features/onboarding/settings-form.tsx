@@ -8,11 +8,7 @@ import { Alert } from '@/components/ui/feedback';
 import { Field, Fieldset, Input, OptionCard, OptionGrid, Textarea } from '@/components/ui/form';
 import { useAction } from '@/components/use-action';
 import { saveSettingsAction } from '@/server/actions/settings';
-import {
-  AI_PROVIDER_LABELS,
-  type AiProviderId,
-  type ThemePreference,
-} from '@/types/domain';
+import { AI_PROVIDER_LABELS, type AiProviderId, type ThemePreference } from '@/types/domain';
 import {
   CardioFieldset,
   EquipmentFieldset,
@@ -171,8 +167,8 @@ export function SettingsForm({
           </Fieldset>
 
           <Alert tone="info">
-            Exercise selection is always constrained by the workout engine. A provider chooses
-            and orders from candidates you can actually perform, and a response that cannot be
+            Exercise selection is always constrained by the workout engine. A provider chooses and
+            orders from candidates you can actually perform, and a response that cannot be
             reconciled is discarded in favour of the built-in engine.
           </Alert>
         </CardBody>

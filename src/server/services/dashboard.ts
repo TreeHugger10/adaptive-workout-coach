@@ -2,12 +2,7 @@ import { isSameZonedDay, startOfZonedDay, addZonedDays } from '@/lib/time/zoned'
 import { rankByNeed, summariseLevels } from '@/lib/workout-engine/coverage';
 import type { CardioLoad } from '@/lib/workout-engine/cardio';
 import { notFound } from '@/lib/errors';
-import type {
-  CoverageLevel,
-  MuscleCoverageScore,
-  Weekday,
-  WorkoutStatus,
-} from '@/types/domain';
+import type { CoverageLevel, MuscleCoverageScore, Weekday, WorkoutStatus } from '@/types/domain';
 import type { NotificationRecord, UserRecord, WorkoutDetail } from '../ports/models';
 import type { Repositories } from '../ports/repository';
 import { currentCardioLoad } from './activities';
@@ -103,10 +98,7 @@ export function computeStreak(sessions: readonly WorkoutDetail[]): number {
   return streak;
 }
 
-function countByStatus(
-  sessions: readonly WorkoutDetail[],
-  status: WorkoutStatus,
-): number {
+function countByStatus(sessions: readonly WorkoutDetail[], status: WorkoutStatus): number {
   return sessions.filter((detail) => detail.session.status === status).length;
 }
 

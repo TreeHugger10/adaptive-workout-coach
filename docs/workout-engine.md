@@ -6,18 +6,18 @@ the AI layer optional.
 
 ## Pipeline
 
-| Module | Responsibility |
-|---|---|
-| `equipment.ts` | Expand and filter the library to what the user can actually use |
-| `coverage.ts` | Score muscle coverage from completed exercises, with recency decay |
-| `cardio.ts` | Damp lower-body volume after recent running |
-| `bias.ts` | Turn coverage + goals + cardio into per-muscle priorities |
-| `rotation.ts` | Discourage repeats, and options the user keeps declining |
-| `sizing.ts` | Map session length to pool size, sets and target completions |
-| `select.ts` | Build the numbered pool in explicit, guaranteed passes |
-| `generate.ts` | Assemble the workout, its title and its explanation |
-| `logging.ts` | Translate completed numbers back into training data |
-| `analyze.ts` | Deterministic post-session summary |
+| Module         | Responsibility                                                     |
+| -------------- | ------------------------------------------------------------------ |
+| `equipment.ts` | Expand and filter the library to what the user can actually use    |
+| `coverage.ts`  | Score muscle coverage from completed exercises, with recency decay |
+| `cardio.ts`    | Damp lower-body volume after recent running                        |
+| `bias.ts`      | Turn coverage + goals + cardio into per-muscle priorities          |
+| `rotation.ts`  | Discourage repeats, and options the user keeps declining           |
+| `sizing.ts`    | Map session length to pool size, sets and target completions       |
+| `select.ts`    | Build the numbered pool in explicit, guaranteed passes             |
+| `generate.ts`  | Assemble the workout, its title and its explanation                |
+| `logging.ts`   | Translate completed numbers back into training data                |
+| `analyze.ts`   | Deterministic post-session summary                                 |
 
 ## 1. Equipment filtering
 
@@ -29,7 +29,7 @@ enforcement mechanism.
   and the cardio machines. `adjustable_dumbbells` implies `dumbbells`.
 - `home_gym` deliberately implies **nothing** — it means wildly different things to different
   people, so the specific items they also tick are what count.
-- Exclusions apply *after* expansion, so "full gym, but no machines" behaves as intended.
+- Exclusions apply _after_ expansion, so "full gym, but no machines" behaves as intended.
 - An exercise is compatible only when **every** item it requires is available.
 
 ## 2. Muscle coverage
@@ -45,12 +45,12 @@ volumeWeight    clamp(sets / 3, 0.5, 1.5)
 
 Recency is a band table, not a curve, so "why is this marked low?" has a one-line answer:
 
-| Age | Weight |
-|---|---|
-| 0–3 days | 100% |
-| 4–7 days | 70% |
-| 8–14 days | 40% |
-| 15+ days | expired (0) |
+| Age       | Weight      |
+| --------- | ----------- |
+| 0–3 days  | 100%        |
+| 4–7 days  | 70%         |
+| 8–14 days | 40%         |
+| 15+ days  | expired (0) |
 
 Scores normalise against `SATURATION_SCORE = 6`. Calibration: a muscle trained as a primary mover
 for three sets in two sessions inside three days scores 4, so six points is "comfortably covered"
@@ -99,9 +99,9 @@ summed, so a compound lift cannot outrank a targeted exercise purely by touching
 
 Two different things are discouraged:
 
-| Signal | Penalty by sessions ago |
-|---|---|
-| You completed it | 0.50 · 0.32 · 0.18 · 0.08 |
+| Signal                         | Penalty by sessions ago   |
+| ------------------------------ | ------------------------- |
+| You completed it               | 0.50 · 0.32 · 0.18 · 0.08 |
 | You were offered it and passed | 0.18 · 0.12 · 0.08 · 0.04 |
 
 60% of the completed penalty spills onto the rest of the movement **family**, so a sibling variant
@@ -116,13 +116,13 @@ order, so rotation is predictable rather than random.
 ## 6. Session sizing
 
 | Session | Pool | Sets | Target | Core slots |
-|---|---|---|---|---|
-| 15 min | 6 | 2 | 4–5 | 2 |
-| 20 min | 8 | 2 | 4–5 | 2 |
-| 30 min | 10 | 2 | 5–7 | 2 |
-| 45 min | 10 | 3 | 5–7 | 3 |
-| 60 min | 11 | 3 | 7–9 | 3 |
-| 75+ min | 12 | 3 | 7–9 | 3 |
+| ------- | ---- | ---- | ------ | ---------- |
+| 15 min  | 6    | 2    | 4–5    | 2          |
+| 20 min  | 8    | 2    | 4–5    | 2          |
+| 30 min  | 10   | 2    | 5–7    | 2          |
+| 45 min  | 10   | 3    | 5–7    | 3          |
+| 60 min  | 11   | 3    | 7–9    | 3          |
+| 75+ min | 12   | 3    | 7–9    | 3          |
 
 `fitShapeToCandidates` shrinks these when the compatible pool is small — eight good options beat
 ten padded with repeats.
@@ -157,7 +157,7 @@ than silently dropping them.
 Status is derived, not assumed:
 
 - nothing completed → `SKIPPED`
-- at or above the target minimum → `COMPLETED` (a flexible pool is *designed* to be partly done)
+- at or above the target minimum → `COMPLETED` (a flexible pool is _designed_ to be partly done)
 - otherwise → `PARTIAL`
 
 A user's stated "skipped" always wins; everything else defers to the ticked numbers.

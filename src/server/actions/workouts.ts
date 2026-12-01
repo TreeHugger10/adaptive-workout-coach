@@ -8,11 +8,7 @@ import {
   toggleExerciseSchema,
 } from '@/lib/validation/forms';
 import type { MuscleGroup } from '@/types/domain';
-import {
-  generateWorkoutForUser,
-  logWorkout,
-  toggleExerciseCompletion,
-} from '../services/workouts';
+import { generateWorkoutForUser, logWorkout, toggleExerciseCompletion } from '../services/workouts';
 import { parseInput, runAuthed } from './shared';
 
 /**

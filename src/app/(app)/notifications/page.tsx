@@ -31,10 +31,7 @@ export default async function NotificationsPage() {
         type: notification.type,
         title: notification.title,
         message: notification.message,
-        whenLabel: formatDateTime(
-          notification.sentAt ?? notification.scheduledFor,
-          user.timezone,
-        ),
+        whenLabel: formatDateTime(notification.sentAt ?? notification.scheduledFor, user.timezone),
         read: notification.readAt !== null,
         workoutId: notification.workoutSessionId,
         actionable,
@@ -63,8 +60,8 @@ export default async function NotificationsPage() {
           <p>
             In-app notifications work out of the box. Email, push and SMS go through the same
             dispatcher interface, so adding one means implementing a single `send` method - no
-            change to the scheduler. The bundled email transport writes to the server log, so
-            local development needs no paid service.
+            change to the scheduler. The bundled email transport writes to the server log, so local
+            development needs no paid service.
           </p>
         </CardBody>
       </Card>

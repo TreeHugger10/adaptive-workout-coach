@@ -43,9 +43,7 @@ export function WorkoutLogger({
   const [difficulty, setDifficulty] = useState<string>(
     workout.log?.perceivedDifficulty?.toString() ?? '',
   );
-  const [duration, setDuration] = useState<string>(
-    workout.log?.durationMinutes?.toString() ?? '',
-  );
+  const [duration, setDuration] = useState<string>(workout.log?.durationMinutes?.toString() ?? '');
   const [toggleError, setToggleError] = useState<string | null>(null);
 
   const toggle = useAction(toggleExerciseAction);

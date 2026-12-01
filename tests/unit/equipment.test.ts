@@ -21,7 +21,14 @@ describe('expandEquipment', () => {
 
   it('expands a full commercial gym into its constituent equipment', () => {
     const available = expandEquipment(['full_commercial_gym']);
-    for (const item of ['dumbbells', 'barbell', 'bench', 'cable_machine', 'machines', 'squat_rack']) {
+    for (const item of [
+      'dumbbells',
+      'barbell',
+      'bench',
+      'cable_machine',
+      'machines',
+      'squat_rack',
+    ]) {
       expect(available.has(item as never)).toBe(true);
     }
   });

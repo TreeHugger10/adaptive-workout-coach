@@ -34,8 +34,8 @@ export default async function ActivityPage() {
       <header className="space-y-1">
         <h1 className="text-2xl font-semibold tracking-tight">Activity</h1>
         <p className="text-sm text-muted-foreground">
-          Runs, walks and other cardio. This feeds straight into how your next strength session
-          is built.
+          Runs, walks and other cardio. This feeds straight into how your next strength session is
+          built.
         </p>
       </header>
 
@@ -105,9 +105,9 @@ export default async function ActivityPage() {
         <CardHeader as="h2" title="Future integrations" />
         <CardBody className="text-sm text-muted-foreground">
           <p>
-            Activity is entered by hand for now. The engine reads it through one small interface,
-            so an Apple Health, Fitbit or Garmin import would populate the same records without
-            any change to how workouts are built.
+            Activity is entered by hand for now. The engine reads it through one small interface, so
+            an Apple Health, Fitbit or Garmin import would populate the same records without any
+            change to how workouts are built.
           </p>
         </CardBody>
       </Card>

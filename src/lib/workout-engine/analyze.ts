@@ -26,9 +26,7 @@ export function analyzeWorkoutLogDeterministically(input: WorkoutLogInput): Work
       return 'Logged with no exercises recorded.';
     }
     const scope =
-      completedCount >= poolSize
-        ? 'the full pool'
-        : `${completedCount} of ${poolSize} options`;
+      completedCount >= poolSize ? 'the full pool' : `${completedCount} of ${poolSize} options`;
     return muscleList
       ? `You worked through ${scope}, covering ${muscleList}.`
       : `You worked through ${scope}.`;
@@ -37,7 +35,9 @@ export function analyzeWorkoutLogDeterministically(input: WorkoutLogInput): Work
   const suggestions: string[] = [];
 
   if (input.status === 'SKIPPED') {
-    suggestions.push('Your next session will favour the muscle groups this one would have covered.');
+    suggestions.push(
+      'Your next session will favour the muscle groups this one would have covered.',
+    );
   } else if (completedCount > 0 && completedCount < poolSize) {
     suggestions.push('Options you passed on are less likely to reappear next time.');
   }

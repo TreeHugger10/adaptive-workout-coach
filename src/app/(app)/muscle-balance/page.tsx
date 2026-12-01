@@ -1,10 +1,7 @@
 import type { Metadata } from 'next';
 import { Card, CardBody, CardHeader, Stat } from '@/components/ui/card';
 import { Alert } from '@/components/ui/feedback';
-import {
-  CoverageChart,
-  MuscleCoverageTable,
-} from '@/features/muscle-balance/coverage-chart';
+import { CoverageChart, MuscleCoverageTable } from '@/features/muscle-balance/coverage-chart';
 import {
   COVERAGE_WINDOW_DAYS,
   PRIMARY_POINTS,
@@ -36,8 +33,8 @@ export default async function MuscleBalancePage() {
       <header className="space-y-1">
         <h1 className="text-2xl font-semibold tracking-tight">Muscle balance</h1>
         <p className="text-sm text-muted-foreground">
-          How much each muscle group has been trained in the last {COVERAGE_WINDOW_DAYS} days,
-          based on the exercises you actually completed.
+          How much each muscle group has been trained in the last {COVERAGE_WINDOW_DAYS} days, based
+          on the exercises you actually completed.
         </p>
       </header>
 
@@ -46,9 +43,9 @@ export default async function MuscleBalancePage() {
         clinical assessment. The product does not score bodies.
       */}
       <Alert tone="info">
-        This is a summary of your recent training, not a health or fitness assessment. It does
-        not diagnose anything, and a group showing as &ldquo;low&rdquo; is not a problem to fix -
-        it is simply what the next workout will lean toward.
+        This is a summary of your recent training, not a health or fitness assessment. It does not
+        diagnose anything, and a group showing as &ldquo;low&rdquo; is not a problem to fix - it is
+        simply what the next workout will lean toward.
       </Alert>
 
       {!hasData ? (
@@ -95,9 +92,7 @@ export default async function MuscleBalancePage() {
                 {needs.map((score, index) => (
                   <li key={score.muscleGroup} className="flex items-baseline gap-3">
                     <span className="tabular text-muted-foreground">{index + 1}.</span>
-                    <span className="font-medium">
-                      {MUSCLE_GROUP_LABELS[score.muscleGroup]}
-                    </span>
+                    <span className="font-medium">{MUSCLE_GROUP_LABELS[score.muscleGroup]}</span>
                     <span className="text-muted-foreground">
                       {score.daysSinceLastTrained === null
                         ? 'not in the last two weeks'
@@ -125,9 +120,9 @@ export default async function MuscleBalancePage() {
         <CardBody className="space-y-3 text-sm text-muted-foreground">
           <p>
             Every exercise you tick off credits its muscle groups:{' '}
-            <strong className="text-foreground">+{PRIMARY_POINTS}</strong> for a primary mover
-            and <strong className="text-foreground">+{SECONDARY_POINTS}</strong> for an assisting
-            one, scaled by how many sets were prescribed.
+            <strong className="text-foreground">+{PRIMARY_POINTS}</strong> for a primary mover and{' '}
+            <strong className="text-foreground">+{SECONDARY_POINTS}</strong> for an assisting one,
+            scaled by how many sets were prescribed.
           </p>
           <p>Older sessions count for less, on these bands:</p>
           <ul className="tabular list-inside list-disc space-y-0.5">

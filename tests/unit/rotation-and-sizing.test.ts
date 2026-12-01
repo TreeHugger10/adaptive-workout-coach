@@ -95,10 +95,7 @@ describe('computeRotationState', () => {
 
 describe('coreCategoryRotation', () => {
   it('prefers core functions that have not been trained recently', () => {
-    const state = computeRotationState(
-      [makeRecentWorkout({ completedSlugs: ['plank'] })],
-      library,
-    );
+    const state = computeRotationState([makeRecentWorkout({ completedSlugs: ['plank'] })], library);
     const order = coreCategoryRotation(state);
 
     expect(order).toHaveLength(5);

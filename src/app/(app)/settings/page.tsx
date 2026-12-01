@@ -67,8 +67,8 @@ export default async function SettingsPage() {
 
       {user.isDemo ? (
         <Alert tone="info" title="Demo account">
-          You are signed in to the shared demo account. Changes here affect what the next
-          visitor sees, and the in-memory driver resets when the server restarts.
+          You are signed in to the shared demo account. Changes here affect what the next visitor
+          sees, and the in-memory driver resets when the server restarts.
         </Alert>
       ) : null}
 

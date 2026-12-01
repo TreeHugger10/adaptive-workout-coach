@@ -29,10 +29,7 @@ function dummyHash(): Promise<string> {
  * table and a callback route, not rewriting this.
  */
 
-export async function signUp(
-  repositories: Repositories,
-  input: SignUpInput,
-): Promise<UserRecord> {
+export async function signUp(repositories: Repositories, input: SignUpInput): Promise<UserRecord> {
   const existing = await repositories.users.findByEmail(input.email);
   if (existing) {
     throw conflict('An account with that email already exists.');
@@ -56,10 +53,7 @@ export async function signUp(
  * password is wrong, so the endpoint cannot be used to enumerate accounts. A
  * hash is computed even for a missing user, to keep the timing similar.
  */
-export async function signIn(
-  repositories: Repositories,
-  input: SignInInput,
-): Promise<UserRecord> {
+export async function signIn(repositories: Repositories, input: SignInInput): Promise<UserRecord> {
   const user = await repositories.users.findByEmail(input.email);
 
   if (!user?.passwordHash) {

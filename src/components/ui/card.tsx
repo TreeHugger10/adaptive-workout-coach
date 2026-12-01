@@ -30,9 +30,7 @@ export function CardHeader({
     >
       <div className="min-w-0 space-y-1">
         <Heading className="text-base font-semibold tracking-tight">{title}</Heading>
-        {description ? (
-          <p className="text-sm text-muted-foreground">{description}</p>
-        ) : null}
+        {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>
@@ -46,7 +44,10 @@ export function CardBody({ className, ...props }: ComponentProps<'div'>) {
 export function CardFooter({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
-      className={cn('flex flex-wrap items-center gap-3 border-t border-border px-5 py-4', className)}
+      className={cn(
+        'flex flex-wrap items-center gap-3 border-t border-border px-5 py-4',
+        className,
+      )}
       {...props}
     />
   );
@@ -66,9 +67,7 @@ export function Stat({
 }) {
   return (
     <div className={cn('space-y-1', className)}>
-      <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-        {label}
-      </dt>
+      <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</dt>
       <dd className="tabular text-2xl font-semibold leading-none">{value}</dd>
       {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
     </div>

@@ -19,13 +19,13 @@ in the rest of the codebase — only a list of providers, one of which is always
 
 ## What the model is and is not allowed to do
 
-| Allowed | Not allowed |
-|---|---|
-| Choose which candidates to use | Invent an exercise |
-| Order the pool | Choose an exercise the user lacks equipment for |
-| Set sets and reps (clamped 1–6 sets) | Decide what muscles an exercise trains |
-| Write the title and explanation | Write any value into the database unchecked |
-| Name the focus muscle groups | Skip the core quota |
+| Allowed                              | Not allowed                                     |
+| ------------------------------------ | ----------------------------------------------- |
+| Choose which candidates to use       | Invent an exercise                              |
+| Order the pool                       | Choose an exercise the user lacks equipment for |
+| Set sets and reps (clamped 1–6 sets) | Decide what muscles an exercise trains          |
+| Write the title and explanation      | Write any value into the database unchecked     |
+| Name the focus muscle groups         | Skip the core quota                             |
 
 Display fields — name, muscle groups, equipment, core category, runner-support level — are always
 rehydrated from the exercise library by slug. The model's versions are parsed (models emit them
@@ -35,7 +35,7 @@ anyway) and discarded.
 
 Both providers use a native structured-output mechanism rather than asking for JSON in prose.
 
-**Anthropic** — a single forced tool call. The tool's `input_schema` *is* the response contract
+**Anthropic** — a single forced tool call. The tool's `input_schema` _is_ the response contract
 and `tool_choice: { type: 'tool', name: 'emit_workout' }` makes the model use it, so there is no
 markdown fence to unwrap.
 

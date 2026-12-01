@@ -98,9 +98,7 @@ export function buildReasoningSummary(
   return parts.join(' ');
 }
 
-export function toGeneratedExercises(
-  selected: readonly SelectedExercise[],
-): GeneratedExercise[] {
+export function toGeneratedExercises(selected: readonly SelectedExercise[]): GeneratedExercise[] {
   return selected.map((item, index) => ({
     number: index + 1,
     exerciseId: item.exercise.slug,

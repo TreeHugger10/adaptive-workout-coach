@@ -215,10 +215,7 @@ export async function listNotifications(
   return repositories.notifications.list(userId, { limit });
 }
 
-export async function unreadCount(
-  repositories: Repositories,
-  userId: string,
-): Promise<number> {
+export async function unreadCount(repositories: Repositories, userId: string): Promise<number> {
   return repositories.notifications.countUnread(userId);
 }
 

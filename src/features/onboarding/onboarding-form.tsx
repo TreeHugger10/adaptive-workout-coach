@@ -70,7 +70,15 @@ const STEPS: readonly Step[] = [
     id: 'preferences',
     title: 'Preferences',
     description: 'Anything to avoid, and your running or cardio pattern.',
-    fields: ['dislikedExercises', 'cannotDoExercises', 'avoidEquipment', 'limitations', 'runs', 'cardio', 'notes'],
+    fields: [
+      'dislikedExercises',
+      'cannotDoExercises',
+      'avoidEquipment',
+      'limitations',
+      'runs',
+      'cardio',
+      'notes',
+    ],
   },
 ];
 

@@ -2,11 +2,7 @@
 
 import { Check, Footprints } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import {
-  CORE_CATEGORY_LABELS,
-  EQUIPMENT_LABELS,
-  MUSCLE_GROUP_LABELS,
-} from '@/types/domain';
+import { CORE_CATEGORY_LABELS, EQUIPMENT_LABELS, MUSCLE_GROUP_LABELS } from '@/types/domain';
 import type { WorkoutExerciseView } from './view';
 
 /**
@@ -36,9 +32,7 @@ export function ExerciseCard({
       <span
         className={cn(
           'tabular flex size-9 shrink-0 items-center justify-center rounded-lg text-sm font-semibold transition-colors',
-          checked
-            ? 'bg-success text-success-foreground'
-            : 'bg-muted text-muted-foreground',
+          checked ? 'bg-success text-success-foreground' : 'bg-muted text-muted-foreground',
         )}
         aria-hidden="true"
       >
@@ -61,9 +55,8 @@ export function ExerciseCard({
           {exercise.equipment.length > 0 ? (
             <>
               {' '}
-              <span aria-hidden="true">|</span> {exercise.equipment
-                .map((item) => EQUIPMENT_LABELS[item])
-                .join(', ')}
+              <span aria-hidden="true">|</span>{' '}
+              {exercise.equipment.map((item) => EQUIPMENT_LABELS[item]).join(', ')}
             </>
           ) : null}
         </span>
@@ -148,9 +141,7 @@ export function ExerciseSummaryRow({ exercise }: { exercise: WorkoutExerciseView
           {' '}
           - {exercise.sets} x {exercise.reps}
         </span>
-        <span className="sr-only">
-          {exercise.completed ? ' (completed)' : ' (not completed)'}
-        </span>
+        <span className="sr-only">{exercise.completed ? ' (completed)' : ' (not completed)'}</span>
       </span>
     </li>
   );

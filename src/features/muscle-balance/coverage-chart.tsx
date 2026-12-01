@@ -123,10 +123,7 @@ export function CoverageKey() {
       <span className="font-medium">Recent training volume</span>
       {(['not_recent', 'low', 'moderate', 'high'] as const).map((level) => (
         <span key={level} className="inline-flex items-center gap-1.5">
-          <span
-            className={cn('h-2.5 w-5 rounded-full', FILL[level])}
-            aria-hidden="true"
-          />
+          <span className={cn('h-2.5 w-5 rounded-full', FILL[level])} aria-hidden="true" />
           {COVERAGE_LEVEL_LABELS[level]}
         </span>
       ))}

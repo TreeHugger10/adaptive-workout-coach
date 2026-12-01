@@ -291,7 +291,8 @@ describe('dashboard status', () => {
       await logWorkout(repositories, user.id, {
         workoutId: detail.session.id,
         outcome,
-        completedNumbers: outcome === 'skipped' ? [] : outcome === 'partial' ? [1, 2] : [1, 2, 3, 4, 5],
+        completedNumbers:
+          outcome === 'skipped' ? [] : outcome === 'partial' ? [1, 2] : [1, 2, 3, 4, 5],
         now: when,
       });
     };

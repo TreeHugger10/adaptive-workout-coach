@@ -156,10 +156,5 @@ export function OptionCard({
 
 /** Responsive grid for OptionCards. */
 export function OptionGrid({ className, ...props }: ComponentProps<'div'>) {
-  return (
-    <div
-      className={cn('grid gap-2 sm:grid-cols-2 lg:grid-cols-3', className)}
-      {...props}
-    />
-  );
+  return <div className={cn('grid gap-2 sm:grid-cols-2 lg:grid-cols-3', className)} {...props} />;
 }

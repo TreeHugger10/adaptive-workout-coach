@@ -423,9 +423,7 @@ class MemoryScheduleRepository implements ScheduleRepository {
   }
 
   async list(userId: string): Promise<ScheduleRecord[]> {
-    return cloneAll(
-      this.sorted(this.state.schedules.filter((item) => item.userId === userId)),
-    );
+    return cloneAll(this.sorted(this.state.schedules.filter((item) => item.userId === userId)));
   }
 
   async listEnabledForAllUsers(): Promise<ScheduleRecord[]> {
@@ -500,9 +498,7 @@ class MemoryActivityRepository implements ActivityRepository {
   ): Promise<ActivityRecord[]> {
     let records = this.state.activities.filter((item) => item.userId === userId);
     if (options.since) {
-      records = records.filter(
-        (item) => item.occurredAt.getTime() >= options.since!.getTime(),
-      );
+      records = records.filter((item) => item.occurredAt.getTime() >= options.since!.getTime());
     }
     records = records.sort((a, b) => b.occurredAt.getTime() - a.occurredAt.getTime());
     if (options.limit !== undefined) records = records.slice(0, options.limit);
@@ -552,8 +548,7 @@ class MemoryNotificationRepository implements NotificationRepository {
   async create(input: Omit<NotificationRecord, 'id' | 'createdAt'>): Promise<NotificationRecord> {
     if (input.workoutSessionId) {
       const duplicate = this.state.notifications.find(
-        (item) =>
-          item.workoutSessionId === input.workoutSessionId && item.type === input.type,
+        (item) => item.workoutSessionId === input.workoutSessionId && item.type === input.type,
       );
       if (duplicate) throw conflict('That notification already exists for this workout.');
     }

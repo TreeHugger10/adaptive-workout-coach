@@ -125,9 +125,7 @@ export async function deleteActivityAction(input: unknown): Promise<ActionResult
 
 /* ---------------------------------------------------------- notifications */
 
-export async function markNotificationReadAction(
-  input: unknown,
-): Promise<ActionResult<undefined>> {
+export async function markNotificationReadAction(input: unknown): Promise<ActionResult<undefined>> {
   return runAuthed(async ({ user, repositories }) => {
     const parsed = parseInput(notificationReadSchema, input);
 

@@ -105,9 +105,7 @@ export function buildWorkoutPrompt({ input, selection }: WorkoutPromptContext): 
 
   const coreGuidance = [
     `Include ${shape.coreSlots} core option${shape.coreSlots === 1 ? '' : 's'}.`,
-    `Prefer these core functions, in this order of staleness: ${Object.entries(
-      CORE_CATEGORY_LABELS,
-    )
+    `Prefer these core functions, in this order of staleness: ${Object.entries(CORE_CATEGORY_LABELS)
       .map(([key]) => key)
       .join(', ')}.`,
   ].join(' ');
