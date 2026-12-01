@@ -1,0 +1,50 @@
+# dependencies
+node_modules
+.pnp
+.pnp.*
+.yarn/*
+
+# builds
+.next
+out
+build
+dist
+*.tsbuildinfo
+next-env.d.ts
+
+# environment - never commit real secrets
+.env
+.env.local
+.env.*
+!.env.example
+
+# test & coverage output
+coverage
+.nyc_output
+playwright-report
+test-results
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# prisma local artifacts
+prisma/*.db
+prisma/*.db-journal
+prisma/dev.db*
+
+# editors & OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.swp
+
+# misc
+.vercel
+.turbo
+.cache
