@@ -1,5 +1,8 @@
 # Adaptive Workout Coach
 
+[![CI](https://github.com/TreeHugger10/adaptive-workout-coach/actions/workflows/ci.yml/badge.svg)](https://github.com/TreeHugger10/adaptive-workout-coach/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A full-stack strength-training coach built around a deterministic workout engine with an
 optional, provider-agnostic AI layer on top.
 
@@ -108,13 +111,13 @@ flowchart TD
 
 ### Developer documentation
 
-| Document | Covers |
-|---|---|
-| [docs/architecture.md](docs/architecture.md) | Layers, dependency rules, request flows, auth, error handling |
-| [docs/workout-engine.md](docs/workout-engine.md) | Every stage of the pipeline, with the constants and why they are what they are |
-| [docs/ai-providers.md](docs/ai-providers.md) | The provider contract, structured output, the reconciliation gate, adding a provider |
-| [docs/scheduling.md](docs/scheduling.md) | Timezone/DST resolution, the idempotent tick, the 24-hour follow-up lifecycle |
-| [docs/database.md](docs/database.md) | Schema, the two drivers, constraints that carry meaning, migrations |
+| Document                                         | Covers                                                                               |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| [docs/architecture.md](docs/architecture.md)     | Layers, dependency rules, request flows, auth, error handling                        |
+| [docs/workout-engine.md](docs/workout-engine.md) | Every stage of the pipeline, with the constants and why they are what they are       |
+| [docs/ai-providers.md](docs/ai-providers.md)     | The provider contract, structured output, the reconciliation gate, adding a provider |
+| [docs/scheduling.md](docs/scheduling.md)         | Timezone/DST resolution, the idempotent tick, the 24-hour follow-up lifecycle        |
+| [docs/database.md](docs/database.md)             | Schema, the two drivers, constraints that carry meaning, migrations                  |
 
 **The load-bearing idea:** the AI never owns state and never decides what is safe or available.
 It receives a candidate list that has already been filtered to the user's equipment and
@@ -177,17 +180,17 @@ npm run dev
 
 See [`.env.example`](.env.example). Nothing is required for local development.
 
-| Variable | Purpose |
-|---|---|
-| `DATA_DRIVER` | `memory` (default) or `postgres` |
-| `DATABASE_URL` | Required when `DATA_DRIVER=postgres` |
-| `AUTH_SECRET` | Session cookie signing key; required in production (32+ chars) |
-| `ENABLE_DEMO_LOGIN` | Demo sign-in button; defaults on outside production with the memory driver |
-| `AI_PROVIDER` | `deterministic` (default), `anthropic`, or `openai` |
-| `ANTHROPIC_API_KEY` / `ANTHROPIC_MODEL` | Claude access |
-| `OPENAI_API_KEY` / `OPENAI_MODEL` | OpenAI access |
-| `CRON_SECRET` | Bearer token for `/api/cron/tick`; required outside development |
-| `EMAIL_TRANSPORT` / `EMAIL_FROM` | `console` writes to the server log — no paid service needed |
+| Variable                                | Purpose                                                                    |
+| --------------------------------------- | -------------------------------------------------------------------------- |
+| `DATA_DRIVER`                           | `memory` (default) or `postgres`                                           |
+| `DATABASE_URL`                          | Required when `DATA_DRIVER=postgres`                                       |
+| `AUTH_SECRET`                           | Session cookie signing key; required in production (32+ chars)             |
+| `ENABLE_DEMO_LOGIN`                     | Demo sign-in button; defaults on outside production with the memory driver |
+| `AI_PROVIDER`                           | `deterministic` (default), `anthropic`, or `openai`                        |
+| `ANTHROPIC_API_KEY` / `ANTHROPIC_MODEL` | Claude access                                                              |
+| `OPENAI_API_KEY` / `OPENAI_MODEL`       | OpenAI access                                                              |
+| `CRON_SECRET`                           | Bearer token for `/api/cron/tick`; required outside development            |
+| `EMAIL_TRANSPORT` / `EMAIL_FROM`        | `console` writes to the server log — no paid service needed                |
 
 Secrets are read through one validated module (`src/lib/env.ts`); nothing reads `process.env`
 directly, and no secret is ever returned to the client.
@@ -208,7 +211,7 @@ npm run build
 
 Time-based behaviour is deterministic application code, never a model remembering to wake up.
 
-1. A schedule row says *Monday 16:30*. `src/lib/scheduling/slots.ts` resolves that to a UTC
+1. A schedule row says _Monday 16:30_. `src/lib/scheduling/slots.ts` resolves that to a UTC
    instant in the user's timezone, correctly across DST.
 2. `runSchedulerTick` generates a workout for every slot in a window (36 hours ahead, 12 hours
    of catch-up) and queues two notifications: a reminder at the slot time, and a check-in
@@ -234,7 +237,7 @@ interface WorkoutAIProvider {
 }
 ```
 
-**Claude** uses a single forced tool call — the tool's `input_schema` *is* the response contract,
+**Claude** uses a single forced tool call — the tool's `input_schema` _is_ the response contract,
 so there is no prose to parse. **OpenAI** uses `response_format: json_schema` with `strict: true`,
 the equivalent guarantee. Both responses are parsed with Zod and then reconciled against the
 engine. Adding a provider means implementing the interface and registering it in
@@ -255,15 +258,15 @@ error.
 Per completed exercise: **+2** per primary mover, **+1** per secondary, scaled by set count
 (clamped to 0.5–1.5× around a three-set prescription). Then recency decay:
 
-| Age | Weight |
-|---|---|
-| 0–3 days | 100% |
-| 4–7 days | 70% |
-| 8–14 days | 40% |
-| 15+ days | expired |
+| Age       | Weight  |
+| --------- | ------- |
+| 0–3 days  | 100%    |
+| 4–7 days  | 70%     |
+| 8–14 days | 40%     |
+| 15+ days  | expired |
 
-Scores normalise against a saturation constant of 6 points and map onto *not trained recently /
-recently low / moderate / high*. Deliberately a lookup table rather than a curve, so "why is this
+Scores normalise against a saturation constant of 6 points and map onto _not trained recently /
+recently low / moderate / high_. Deliberately a lookup table rather than a curve, so "why is this
 marked low?" has a one-line answer. The UI uses a single-hue sequential ramp — coverage is an
 ordered magnitude, not a good/bad score, and the product does not present clinical judgements.
 
@@ -304,8 +307,8 @@ workout and a pending 24-hour check-in.
 
 _Placeholders — capture from the running demo._
 
-| Dashboard | Muscle balance | Workout logging |
-|---|---|---|
+| Dashboard                        | Muscle balance                        | Workout logging                |
+| -------------------------------- | ------------------------------------- | ------------------------------ |
 | `docs/screenshots/dashboard.png` | `docs/screenshots/muscle-balance.png` | `docs/screenshots/workout.png` |
 
 ## Publishing to GitHub

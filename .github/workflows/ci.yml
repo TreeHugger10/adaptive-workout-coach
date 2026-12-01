@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# A new push to the same branch supersedes an in-flight run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # The suite needs no database and no API keys: the in-memory storage driver
+  # and the deterministic workout engine are the defaults.
+  DATA_DRIVER: memory
+  AI_PROVIDER: deterministic
+
+jobs:
+  verify:
+    name: Verify (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # The lower bound is the `engines.node` floor in package.json, so the
+        # claim that this runs on Node 20 is actually tested.
+        node: ['20.x', '24.x']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      # `postinstall` runs `prisma generate`, which needs no database.
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Test
+        run: npm run test
+
+  build:
+    name: Production build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        # `next build` runs with NODE_ENV=production, where the environment
+        # guards require these. They are throwaway CI placeholders, not secrets
+        # — the app is never served from this job.
+        env:
+          AUTH_SECRET: ci-placeholder-not-a-secret-0123456789abcdef
+          CRON_SECRET: ci-placeholder-not-a-secret
+        run: npm run build
