@@ -1,0 +1,327 @@
+// Adaptive Workout Coach - database schema
+//
+// Design notes (see docs/database.md for the full reasoning):
+//
+//  * The database owns all state. The AI layer is a stateless consumer of it.
+//  * Structural enums (status, notification type/channel) are real Postgres
+//    enums. The large domain vocabularies - muscle groups, equipment, goals,
+//    exercise categories - are stored as validated strings, because the single
+//    source of truth for those is `src/types/domain.ts` and every write passes
+//    through a Zod gate at the repository boundary. That avoids keeping a
+//    Prisma enum and a TypeScript union in lockstep through every migration.
+//  * `Exercise.id` is the slug, so a workout references a stable, readable key.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum WorkoutStatus {
+  PLANNED
+  COMPLETED
+  PARTIAL
+  SKIPPED
+}
+
+enum NotificationType {
+  WORKOUT_REMINDER
+  WORKOUT_FOLLOW_UP
+  COACH_NOTE
+  SYSTEM
+}
+
+enum NotificationChannel {
+  IN_APP
+  EMAIL
+  PUSH
+  SMS
+}
+
+model User {
+  id String @id @default(cuid())
+
+  email        String  @unique
+  name         String?
+  /// Scrypt hash. Null for the demo account, which signs in without a password.
+  passwordHash String?
+
+  /// IANA timezone. All scheduling maths converts through this.
+  timezone String @default("UTC")
+
+  isDemo      Boolean   @default(false)
+  onboardedAt DateTime?
+
+  /// "light" | "dark" | "system"
+  themePreference String @default("system")
+  /// "anthropic" | "openai" | "deterministic"
+  aiProvider      String @default("deterministic")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  profile       UserProfile?
+  equipment     UserEquipment[]
+  restrictions  ExerciseRestriction[]
+  schedules     WorkoutSchedule[]
+  sessions      WorkoutSession[]
+  activities    ActivityLog[]
+  notifications Notification[]
+}
+
+model UserProfile {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  sessionMinutes  Int      @default(45)
+  /// One of WORKOUT_STYLES.
+  workoutStyle    String   @default("flexible_pool")
+  /// Subset of TRAINING_GOALS.
+  goals           String[]
+  weeklyFrequency Int      @default(3)
+  runs            Boolean  @default(false)
+
+  /// Running/cardio detail: days, typical mileage, training goal, recent races.
+  /// Validated by `cardioPatternSchema` before it is written.
+  cardioPattern Json?
+
+  notes String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model UserEquipment {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// One of EQUIPMENT_TYPES.
+  equipmentType String
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, equipmentType])
+  @@index([userId])
+}
+
+model ExerciseRestriction {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Set when the restriction names a specific library exercise.
+  exerciseId      String?
+  restrictionText String
+  /// "dislike" | "cannot_do" | "substitute" | "limitation" | "avoid_equipment"
+  kind            String  @default("dislike")
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model WorkoutSchedule {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// 0 = Sunday ... 6 = Saturday, matching Date#getDay.
+  weekday   Int
+  /// Local wall-clock time as "HH:MM", interpreted in the user's timezone.
+  localTime String
+  enabled   Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sessions WorkoutSession[]
+
+  @@unique([userId, weekday, localTime])
+  @@index([userId, enabled])
+}
+
+model Exercise {
+  /// The slug. Readable and stable across reseeds.
+  id   String @id
+  slug String @unique
+  name String
+
+  /// One of EXERCISE_CATEGORIES.
+  category String
+  /// Interchangeable variants share a family; drives rotation.
+  family   String
+
+  /// Required equipment - every entry must be available to the user.
+  equipment        String[]
+  primaryMuscles   String[]
+  secondaryMuscles String[]
+
+  laterality    String
+  loadMode      String
+  runnerSupport String
+  coreCategory  String?
+  difficulty    String
+
+  instructions String
+  defaultSets  Int
+  defaultReps  String
+  active       Boolean @default(true)
+
+  workoutExercises WorkoutExercise[]
+
+  @@index([category])
+  @@index([active])
+  @@index([family])
+}
+
+model WorkoutSession {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  scheduledFor DateTime
+  generatedAt  DateTime      @default(now())
+  status       WorkoutStatus @default(PLANNED)
+
+  title            String
+  reasoningSummary String
+  focusMuscleGroups String[]
+
+  /// Expected completion range for this flexible pool.
+  targetMin Int @default(5)
+  targetMax Int @default(7)
+
+  /// Which path produced it: "anthropic" | "openai" | "deterministic".
+  source         String
+  sessionMinutes Int    @default(45)
+
+  /// The recurring slot this came from. Null for ad-hoc workouts.
+  scheduleId String?
+  schedule   WorkoutSchedule? @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+
+  exercises     WorkoutExercise[]
+  log           WorkoutLog?
+  coverage      MuscleCoverage[]
+  notifications Notification[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  /// Duplicate-generation guard: one session per schedule slot per instant.
+  /// Postgres treats NULL scheduleId as distinct, so ad-hoc sessions are free.
+  @@unique([userId, scheduleId, scheduledFor])
+  @@index([userId, scheduledFor])
+  @@index([userId, status])
+}
+
+model WorkoutExercise {
+  id               String         @id @default(cuid())
+  workoutSessionId String
+  workoutSession   WorkoutSession @relation(fields: [workoutSessionId], references: [id], onDelete: Cascade)
+
+  exerciseId String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id])
+
+  /// The number the user sees and logs against.
+  orderNumber Int
+  sets        Int
+  reps        String
+
+  completed   Boolean   @default(false)
+  completedAt DateTime?
+
+  @@unique([workoutSessionId, orderNumber])
+  @@index([workoutSessionId])
+  @@index([exerciseId])
+}
+
+model WorkoutLog {
+  id               String         @id @default(cuid())
+  workoutSessionId String         @unique
+  workoutSession   WorkoutSession @relation(fields: [workoutSessionId], references: [id], onDelete: Cascade)
+
+  completedAt         DateTime @default(now())
+  notes               String?
+  perceivedDifficulty Int?
+  durationMinutes     Int?
+
+  /// "completed" | "partial" | "different" | "skipped"
+  outcome String @default("completed")
+
+  /// Natural-language summary, from the AI provider or the built-in engine.
+  analysisSummary String?
+  analysisSource  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MuscleCoverage {
+  id               String         @id @default(cuid())
+  workoutSessionId String
+  workoutSession   WorkoutSession @relation(fields: [workoutSessionId], references: [id], onDelete: Cascade)
+
+  /// One of MUSCLE_GROUPS.
+  muscleGroup String
+  /// Points credited by this session, before recency decay is applied.
+  coverageValue Float
+
+  @@unique([workoutSessionId, muscleGroup])
+  @@index([workoutSessionId])
+}
+
+model ActivityLog {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// One of ACTIVITY_TYPES.
+  activityType    String
+  occurredAt      DateTime
+  durationMinutes Int
+
+  distanceValue Float?
+  /// "mi" | "km"
+  distanceUnit  String?
+
+  /// "easy" | "moderate" | "hard" | "race"
+  intensity String
+  notes     String?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, occurredAt])
+}
+
+model Notification {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  type    NotificationType
+  channel NotificationChannel @default(IN_APP)
+
+  title   String
+  message String
+
+  scheduledFor DateTime
+  sentAt       DateTime?
+  readAt       DateTime?
+  cancelledAt  DateTime?
+
+  workoutSessionId String?
+  workoutSession   WorkoutSession? @relation(fields: [workoutSessionId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  /// At most one reminder and one follow-up per workout, which is what makes
+  /// follow-up scheduling idempotent.
+  @@unique([workoutSessionId, type])
+  @@index([userId, scheduledFor])
+  @@index([scheduledFor, sentAt])
+}
